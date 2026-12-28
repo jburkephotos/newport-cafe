@@ -2,12 +2,12 @@
 // The café's phone-greeting clip (the owner's kid answering the phone).
 // Two ways to hear it, both rule-respecting (no autoplay-on-load):
 //  1) the fixed button — tap to play / tap to stop, anytime
-//  2) a one-time "greet" — the first time the visitor interacts with the page
-//     (a tap/click/keypress, which browsers DO allow), it plays once, then
+//  2) a one-time "greet" — the first time the visitor taps or clicks the page
+//     (not on a key press: a keyboard or screen reader user would have the
+//     clip talk over their screen reader), it plays once, then
 //     stays quiet for the rest of that visit (remembered via sessionStorage).
 ---
-<button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false"
-        aria-label="Play the Newport Cafe phone greeting" title="Hear us answer the phone">
+<button id="sound-toggle" class="sound-toggle" type="button" title="Hear us answer the phone">
   <span class="sound-toggle__icon" aria-hidden="true">🔊</span>
   <span class="sound-toggle__txt">Hear us</span>
 </button>
@@ -22,9 +22,9 @@
     const remember = () => { try { sessionStorage.setItem(GREETED, '1'); } catch (e) {} };
     const greeted = () => { try { return !!sessionStorage.getItem(GREETED); } catch (e) { return false; } };
     const setState = (playing) => {
-      btn.setAttribute('aria-pressed', String(playing));
       btn.classList.toggle('is-playing', playing);
       txt.textContent = playing ? 'Stop' : 'Hear us';
+      btn.title = playing ? 'Stop the phone greeting' : 'Hear us answer the phone';
     };
 
     // 1) Manual button
@@ -42,11 +42,9 @@
         if (btn.contains(e.target)) return; // the button handles its own taps
         remember();
         window.removeEventListener('pointerdown', greet, true);
-        window.removeEventListener('keydown', greet, true);
         audio.play().then(() => setState(true)).catch(() => {});
       };
       window.addEventListener('pointerdown', greet, true);
-      window.addEventListener('keydown', greet, true);
     }
   }
 </script>

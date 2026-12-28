@@ -1,0 +1,149 @@
+---
+// THE ACCESSIBILITY STATEMENT
+//
+// It says what standard this site was built to, how it was checked, what still
+// falls short, and how to report a problem. A statement that oversells is worse
+// than no statement, so:
+//
+//   1. Every line under "How was it checked?" is something that was really done.
+//      If a test did not happen, the page says so.
+//   2. Never write "compliant", "conforms" or "fully accessible". The site has a
+//      target and a list of gaps. That is all anyone can honestly say.
+//   3. "What still falls short?" stays honest. Take a line out only when the fix
+//      has shipped and been tested.
+//   4. REVIEWED and TESTED are set by hand. REVIEWED is the day a person last
+//      read this page top to bottom. TESTED is the day the checks last ran.
+//      Re-run them (Lighthouse on every page, the Cruz Co. report, a keyboard
+//      pass) before you move TESTED forward.
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SiteCredit from '../components/SiteCredit.astro';
+import { site } from '../data/site.js';
+
+const REVIEWED = '2026-12-27';
+const TESTED = '2026-12-27';
+const long = (iso) =>
+  new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const reviewed = long(REVIEWED);
+const tested = long(TESTED);
+
+const BUILDER_EMAIL = 'hello@cruzcostudio.com';
+
+const title = 'Accessibility — The Newport Cafe, Newport Oregon';
+const description =
+  'What accessibility standard the Newport Cafe website is built to, how it was tested, what still falls short, and how to report a problem.';
+
+const sections = [
+  {
+    h: 'WHAT STANDARD IS THIS SITE BUILT TO?',
+    color: '#DB3328',
+    items: [
+      'The target is <strong>WCAG 2.2 Level AA</strong>. That is the set of web accessibility guidelines most laws and public agencies point to.',
+      'A target is not a certificate. Nobody has certified this site, and this page does not claim that.',
+    ],
+  },
+  {
+    h: 'HOW WAS IT CHECKED?',
+    color: '#2747A8',
+    items: [
+      `Google's Lighthouse accessibility test was run on all five pages on ${tested}. Every page scored 100. That means the automated test found nothing. It does not mean every barrier is gone.`,
+      `The Cruz Co. report ran its automated accessibility checks across the site on ${tested}.`,
+      'Those tests found faults first, and they were fixed. The red was a shade too light for white lettering and for the menu prices. Three small gray captions were too faint. One crew card had white words on a green that was too bright. The sound button said one thing to the eye and another to a screen reader.',
+      'Every page was tabbed through with a keyboard alone, from the first link to the last.',
+      'It has <strong>not</strong> yet been tested by a person using a screen reader.',
+    ],
+  },
+  {
+    h: 'WHAT DOES THE SITE DO TO HELP?',
+    color: '#DB3328',
+    items: [
+      'The whole menu is text on the page. It is not a picture or a PDF, so a screen reader can read every dish and every price.',
+      'Every photo and drawing has a written description.',
+      'A “Skip to content” link is the first stop for a keyboard.',
+      'The phone number is a link. Tap it to call.',
+      'The crew cards work from a keyboard, not only with a mouse.',
+      'The moving drawings stop if your phone or computer is set to reduce motion.',
+      'You can zoom in. Nothing blocks it.',
+      'No sound plays when a page loads.',
+    ],
+  },
+  {
+    h: 'WHAT STILL FALLS SHORT?',
+    color: '#2747A8',
+    items: [
+      'A short phone greeting plays the first time you tap or click a page. The button in the corner stops it. There is no written version of the greeting yet.',
+      'The eight videos on the home page have not been checked for captions. Seven play from YouTube. The one that plays from this site has no captions at all.',
+      'The crew drawings bob up and down all the time. They stop if your device is set to reduce motion, but the page has no pause button.',
+      'No person using a screen reader has tested the site yet.',
+    ],
+  },
+];
+
+const pageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Accessibility at The Newport Cafe',
+  url: 'https://thenewportcafe.com/accessibility',
+  description,
+  dateModified: REVIEWED,
+  about: { '@id': 'https://thenewportcafe.com/#organization' },
+};
+
+const kicker = "display:inline-block;font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:1.5px;font-size:14px;background:#2747A8;color:#fff;padding:5px 12px;border:2px solid #17140F;transform:rotate(-2deg);";
+const para = 'font-size:18px;line-height:1.65;font-weight:500;color:#2a2620;margin:0 0 18px;';
+const h2 = "font-family:'Bangers',cursive;font-weight:400;font-size:40px;line-height:.95;margin:0 0 18px;-webkit-text-stroke:1.5px #17140F;text-shadow:3px 3px 0 #FFCB05;";
+const li = 'font-size:18px;line-height:1.6;font-weight:500;color:#2a2620;margin:0 0 12px;';
+const btn = "font-family:'Anton',sans-serif;text-decoration:none;text-transform:uppercase;letter-spacing:.5px;font-size:17px;padding:13px 20px;border:4px solid #17140F;box-shadow:5px 6px 0 rgba(23,20,15,.9);border-radius:3px;";
+const link = 'color:#a81f16;font-weight:700;';
+---
+<Base title={title} description={description} page="home">
+  <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} is:inline />
+  <Breadcrumb items={[{ name: 'Home', url: '/' }, { name: 'Accessibility', url: '/accessibility' }]} />
+
+  <!-- HERO -->
+  <section class="halftone" style="position:relative;background:#FBF1DA;padding:40px 20px 34px;">
+    <div style="max-width:780px;margin:0 auto;">
+      <div style="border:6px solid #17140F;background:#fff;box-shadow:14px 16px 0 rgba(23,20,15,.85);padding:40px 34px 26px;">
+        <div style={kicker}>The website · Reviewed {reviewed}</div>
+        <h1 style="font-family:'Bangers',cursive;font-weight:400;margin:16px 0 14px;font-size:clamp(46px,8vw,76px);line-height:.88;letter-spacing:1.5px;color:#FFCB05;-webkit-text-stroke:3px #17140F;text-shadow:6px 6px 0 #DB3328;">ACCESSIBILITY</h1>
+        <p style={para}>This website is built so people can use it with a keyboard, a screen reader, or a zoomed-in screen. This page says what standard it was built to, how it was checked, and what still falls short.</p>
+        <p style={para}>A person last reviewed this page on {reviewed}.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE STATEMENT -->
+  <section style="background:#FBF1DA;padding:10px 20px 60px;">
+    <div style="max-width:780px;margin:0 auto;display:grid;gap:30px;">
+      {sections.map((s) => (
+        <article class="panel" style="padding:34px 34px 20px;">
+          <h2 style={h2 + `color:${s.color};`}>{s.h}</h2>
+          <ul style="margin:0;padding-left:22px;">
+            {s.items.map((t) => <li style={li} set:html={t} />)}
+          </ul>
+        </article>
+      ))}
+
+      <article class="panel" style="padding:34px 34px 20px;">
+        <h2 style={h2 + 'color:#DB3328;'}>HOW DO I REPORT A PROBLEM?</h2>
+        <p style={para}>Call the cafe at <a href={site.phoneHref} style={link}>{site.phoneDisplay}</a>, any day from 7 a.m. to 10 p.m. Say which page gave you trouble and what went wrong.</p>
+        <p style={para}>You can also email the studio that built the site at <a href={`mailto:${BUILDER_EMAIL}`} style={link}>{BUILDER_EMAIL}</a>. They make the fixes.</p>
+        <p style={para}>This page is about the website. For questions about the dining room, call the cafe.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="halftone-red" style="background:#17140F;color:#f1e7d4;padding:48px 20px 26px;border-top:5px solid #17140F;text-align:center;">
+    <div style="max-width:900px;margin:0 auto;">
+      <h2 style="font-family:'Bangers',cursive;font-weight:400;font-size:44px;line-height:.95;margin:0 0 10px;color:#FFCB05;-webkit-text-stroke:1px #000;">COME SAY HI</h2>
+      <p style="font-weight:600;font-size:17px;line-height:1.6;margin:0 0 6px;color:#f1e7d4;">Open 7 a.m. to 10 p.m., every day, holidays included.</p>
+      <p style="font-weight:600;font-size:17px;line-height:1.6;margin:0 0 22px;color:#d8cbb4;">{site.address.street}, {site.address.city} · {site.phoneDisplay}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
+        <a class="btn-pop" href={site.phoneHref} style={btn + 'background:#DB3328;color:#fff;'}>Call {site.phoneDisplay}</a>
+        <a class="btn-pop" href="/menu" style={btn + 'background:#fff;color:#17140F;'}>See the menu →</a>
+      </div>
+      <div style="margin-top:28px;font-size:13px;color:#988e78;"><SiteCredit /></div>
+    </div>
+  </section>
+</Base>

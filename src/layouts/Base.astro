@@ -40,7 +40,7 @@ const analyticsJs =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#E23A2E" />
+    <meta name="theme-color" content="#DB3328" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,7 +60,7 @@ const analyticsJs =
     {enableAnalytics && <script is:inline set:html={analyticsJs} />}
   </head>
   <body class="np">
-    <a href="#main" class="sr-only">Skip to content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
     <SiteHeader page={page} />
     <main id="main">
       <slot />
