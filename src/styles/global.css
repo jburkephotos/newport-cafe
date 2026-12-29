@@ -40,14 +40,12 @@ img { display: block; }
 
 /* ---------- Keyframes ---------- */
 @keyframes floatBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-@keyframes jitter { 0%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,-2px)}100%{transform:translate(1px,2px)} }
 @keyframes sparkleTwinkle { 0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(25deg)} }
 @keyframes slashSweep { 0%{opacity:0;transform:translate(-70%,55%) rotate(38deg) scaleX(.2)}12%{opacity:1}45%{opacity:1;transform:translate(55%,-45%) rotate(38deg) scaleX(1)}62%,100%{opacity:0;transform:translate(85%,-65%) rotate(38deg) scaleX(1)} }
 @keyframes glowPulse { 0%,100%{opacity:.45;transform:translateX(-50%) scale(.9)}50%{opacity:1;transform:translateX(-50%) scale(1.18)} }
 @keyframes ringPulse { 0%{opacity:.85;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)} }
 @keyframes laserFire { 0%{transform:scaleX(0)}55%{transform:scaleX(1.05)}100%{transform:scaleX(1)} }
 @keyframes beamFlow { 0%{background-position:0 0}100%{background-position:34px 0} }
-@keyframes speedStreak { 0%{transform:translateX(26px);opacity:0}30%{opacity:1}100%{transform:translateX(-46px);opacity:0} }
 @keyframes chompBob { 0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)} }
 @keyframes burstPop { 0%{opacity:0;transform:scale(.3) rotate(-12deg)}45%{opacity:1;transform:scale(1.14) rotate(-6deg)}72%{transform:scale(.95) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)} }
 @keyframes zapFlick { 0%,100%{opacity:.15}50%{opacity:1} }
@@ -67,12 +65,6 @@ img { display: block; }
 .fx { position: absolute; pointer-events: none; opacity: 0; }
 .speech { opacity: 0; transform: translateY(10px) scale(.85); transition: opacity .18s ease, transform .18s ease; }
 .crew-card:hover .speech, .crew-card:focus-within .speech { opacity: 1; transform: translateY(0) scale(1); }
-.crew-card--bolt:hover .crew-img, .crew-card--bolt:focus-within .crew-img { animation: jitter .11s infinite; }
-.crew-card--bolt:hover .fx-speed, .crew-card--bolt:focus-within .fx-speed { opacity: 1; animation: speedStreak .5s linear infinite; }
-.crew-card--bolt:hover .fx-speed.s2 { animation-delay: .16s; }
-.crew-card--bolt:hover .fx-speed.s3 { animation-delay: .32s; }
-.crew-card--bolt:hover .fx-zap, .crew-card--bolt:focus-within .fx-zap { opacity: 1; animation: zapFlick .28s steps(2) infinite; }
-.crew-card--bolt:hover .fx-zap.z2 { animation-delay: .14s; }
 .crew-card--limelight:hover .fx-slash, .crew-card--limelight:focus-within .fx-slash { opacity: 1; animation: slashSweep 1.15s ease-out infinite; }
 .crew-card--limelight:hover .crew-img, .crew-card--limelight:focus-within .crew-img { animation: chompBob .5s ease-in-out infinite; }
 .crew-card--queen:hover .crew-img, .crew-card--queen:focus-within .crew-img { animation: floatBob 1.4s ease-in-out infinite; }
@@ -89,6 +81,25 @@ img { display: block; }
 .crew-card--founder:hover .fx-ring.r2 { animation-delay: .45s; }
 .crew-card--founder:hover .fx-laser, .crew-card--founder:focus-within .fx-laser { opacity: 1; animation: zapFlick .24s steps(2) infinite; }
 .crew-card--founder:hover .fx-big, .crew-card--founder:focus-within .fx-big { opacity: 1; animation: burstPop .55s ease-out infinite; }
+
+/* ---------- Animated heroes (HeroAnimation.astro) ---------- */
+.hero-anim .speech { position: absolute; z-index: 7; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; font-weight: 700; font-size: 12.5px; text-align: center; box-shadow: 3px 4px 0 rgba(23,20,15,.85); }
+
+/* The Founder, on the cover */
+.cover-layer { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
+.hero-anim--founder { --founder-box: 710px; }
+.hero-anim--founder .hero-anim__still, .hero-anim--founder .hero-anim__video { filter: drop-shadow(7px 9px 0 rgba(23,20,15,.28)); }
+.hero-anim--founder.is-done .hero-anim__video { animation: floatBob 3.6s ease-in-out infinite; }
+.hero-anim--founder .speech { left: calc(50% + 122px); top: 32%; width: 146px; font-size: 16px; line-height: 1.25; }
+
+/* Bolt, in her crew card. The burger breaks out of the card, so the card must not clip it. */
+.crew-card--bolt { z-index: 2; cursor: pointer; }
+.crew-card--bolt:hover, .crew-card--bolt:focus-within { transform: none; }
+.bolt-stage { container-type: inline-size; }
+.hero-anim.hero-anim--bolt { position: absolute; bottom: 0; left: 50%; margin-left: calc(var(--still-h) * var(--ratio) / -2); z-index: 4; }
+/* On narrow cards she steps right as she spins, so the burger clears the edge of the screen. */
+.hero-anim--bolt.is-live { translate: max(0px, 128px - 50cqw) 0; transition: translate .5s ease 1.9s; }
+.hero-anim--bolt .speech { left: calc(50% + 28px); top: -78px; width: 112px; }
 
 /* ---------- Laser-eye dividers ---------- */
 .laser-divider .beam { transform: scaleX(0); }
@@ -150,4 +161,9 @@ img { display: block; }
   .cover-grid, .fam-grid, .monster-grid, .trad-grid { grid-template-columns: 1fr !important; }
   .h1-giant { font-size: 60px !important; }
   .menu-cols { column-count: 1 !important; }
+}
+@media (max-width: 600px) {
+  /* Smaller, so his cape fits the screen, and lower, so the badges clear his face. */
+  .hero-anim--founder { --founder-box: 130vw; margin-top: 100px; }
+  .hero-anim--founder .speech { left: calc(50% + 52px); top: 46%; width: 112px; font-size: 14px; }
 }

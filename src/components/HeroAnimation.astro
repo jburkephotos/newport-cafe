@@ -1,0 +1,86 @@
+---
+// One animated crew hero: a transparent video laid over the hero's still PNG.
+//
+// The plain HTML is the finished fallback: the still picture plus the speech
+// bubble. That is what shows with JavaScript off, reduced motion on, autoplay
+// blocked, or a video that won't load. The script only adds the animation.
+//
+// To add another hero: put <name>-hero.webm and <name>-hero.mov (HEVC with
+// alpha, for Safari) in public/videos, then use this with that name. Put the
+// speech bubble in the slot. A parent with data-hero-zone makes the whole
+// parent (such as a crew card) tap-to-replay.
+interface Props {
+  name: string;
+  still: { src: string; width: number; height: number; alt: string };
+  /** Any CSS length: the square video's size on the page. */
+  box: string;
+  /** Still PNG height, as a share of the video box. */
+  stillScale: number;
+  /** Nudge the video so its pose lands on the PNG, as a share of the box. */
+  dx?: number;
+  dy?: number;
+  /** Seconds into the video when the speech bubble pops up. */
+  bubbleAt: number;
+  /** 'intro' flies in once per visit. 'scroll' waits as the still, then plays. */
+  start: 'intro' | 'scroll';
+  replayLabel: string;
+  /** Extra class for the still, e.g. "crew-img" for the idle float. */
+  stillClass?: string;
+}
+const { name, still, box, stillScale, dx = 0, dy = 0, bubbleAt, start, replayLabel, stillClass = '' } = Astro.props;
+---
+<div
+  class:list={['hero-anim', `hero-anim--${name}`]}
+  data-hero-anim={name}
+  data-start={start}
+  data-bubble-at={bubbleAt}
+  style={`--box:${box};--still:${stillScale};--ratio:${still.width / still.height};--dx:${dx};--dy:${dy};`}
+>
+  <img class:list={['hero-anim__still', stillClass]} src={still.src} width={still.width} height={still.height} alt={still.alt} />
+  <video class="hero-anim__video" width="720" height="720" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <slot />
+  <button class="hero-anim__replay" type="button" aria-label={replayLabel} hidden></button>
+</div>
+<script is:inline>
+  // Runs before the first paint, so an intro never flashes the still picture.
+  (function (el) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var intro = el.dataset.start === 'intro', seen = false;
+    try { seen = !!sessionStorage.getItem('nc-hero-' + el.dataset.heroAnim); } catch (e) {}
+    if (intro && seen) return;
+    el.dataset.armedAt = performance.now();
+    el.classList.add('is-hushed');
+    if (intro) el.classList.add('is-empty');
+    // If the main script never arrives, put the still picture back.
+    setTimeout(function () { if (!el.dataset.ready) el.classList.remove('is-empty', 'is-hushed'); }, 1500);
+  })(document.currentScript.previousElementSibling);
+</script>
+
+<script>
+  import { setupHeroes } from '../scripts/hero-animation.js';
+  setupHeroes();
+</script>
+
+<style is:global>
+  .hero-anim { position: relative; z-index: 2; --still-h: calc(var(--box) * var(--still)); height: var(--still-h); width: calc(var(--still-h) * var(--ratio)); }
+  .hero-anim__still { height: 100%; width: 100%; }
+  .hero-anim__video {
+    position: absolute; width: var(--box); height: var(--box); max-width: none;
+    left: calc(50% - var(--box) / 2 + var(--dx) * var(--box));
+    top: calc(50% - var(--box) / 2 + var(--dy) * var(--box));
+    opacity: 0; pointer-events: none;
+    /* Food and lightning leave through the video's edges. Fade them, don't chop them. */
+    -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent) intersect, linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  }
+  .hero-anim.is-empty .hero-anim__still,
+  .hero-anim.is-live .hero-anim__still { opacity: 0; }
+  .hero-anim.is-live .hero-anim__video { opacity: 1; }
+
+  .hero-anim .speech.speech { opacity: 1; transform: none; pointer-events: none; }
+  .hero-anim.is-hushed .speech.speech { opacity: 0; transform: translateY(10px) scale(.85); }
+
+  .hero-anim__replay { position: absolute; inset: 0; z-index: 8; padding: 0; background: none; border: 0; border-radius: 6px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .hero-anim__replay:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+</style>
