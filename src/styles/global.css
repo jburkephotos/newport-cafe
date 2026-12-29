@@ -46,7 +46,8 @@ img { display: block; }
 @keyframes ringPulse { 0%{opacity:.85;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)} }
 @keyframes laserFire { 0%{transform:scaleX(0)}55%{transform:scaleX(1.05)}100%{transform:scaleX(1)} }
 @keyframes beamFlow { 0%{background-position:0 0}100%{background-position:34px 0} }
-@keyframes chompBob { 0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)} }
+/* The crew stills are centered with `translate`, so these can use `transform` freely. */
+@keyframes chompBob { 0%,100%{transform:scale(1)}50%{transform:scale(1.07)} }
 @keyframes burstPop { 0%{opacity:0;transform:scale(.3) rotate(-12deg)}45%{opacity:1;transform:scale(1.14) rotate(-6deg)}72%{transform:scale(.95) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)} }
 @keyframes zapFlick { 0%,100%{opacity:.15}50%{opacity:1} }
 @keyframes muzzle { 0%,100%{opacity:.5;transform:translateY(-50%) scale(.7)}50%{opacity:1;transform:translateY(-50%) scale(1.3)} }
