@@ -50,7 +50,14 @@ const { name, still, box, stillScale, dx = 0, dy = 0, bubbleAt, start, replayLab
     if (intro && seen) return;
     el.dataset.armedAt = performance.now();
     el.classList.add('is-hushed');
-    if (intro) el.classList.add('is-empty');
+    if (intro) {
+      el.classList.add('is-empty');
+      // Ask for the video now, ahead of the pictures further down the page.
+      // Safari needs the .mov for transparency. Everyone else needs the .webm.
+      var ext = navigator.vendor.indexOf('Apple') === 0 ? 'mov' : 'webm', stop = new AbortController();
+      el.early = { stop: stop, reply: fetch('/videos/' + el.dataset.heroAnim + '-hero.' + ext, { signal: stop.signal, priority: 'high' }) };
+      el.early.reply.catch(function () {});
+    }
     // If the main script never arrives, put the still picture back.
     setTimeout(function () { if (!el.dataset.ready) el.classList.remove('is-empty', 'is-hushed'); }, 1500);
   })(document.currentScript.previousElementSibling);

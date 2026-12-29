@@ -39,8 +39,11 @@ function createHero(root) {
   // requests, and a complete file can't stall in mid-air.
   function load() {
     if (loading) return loading;
-    abort = new AbortController();
-    loading = fetch(`/videos/${name}-hero.${FORMAT.ext}`, { signal: abort.signal })
+    // The intro's request was already sent by the inline script in the component.
+    const early = root.early;
+    root.early = null;
+    abort = early?.stop || new AbortController();
+    loading = (early?.reply || fetch(`/videos/${name}-hero.${FORMAT.ext}`, { signal: abort.signal }))
       .then((r) => { if (!r.ok) throw new Error(`hero video ${r.status}`); return r.arrayBuffer(); })
       .then((data) => { video.src = URL.createObjectURL(new Blob([data], { type: FORMAT.type })); });
     loading.catch(() => { loading = null; });
