@@ -1,7 +1,7 @@
 ---
-// Meet the Crew — five comic hero cards with idle float + per-hero "power" FX
-// on hover/focus. Art is the café's own (transparent PNGs in /img).
-// Bolt is animated with video instead (see HeroAnimation.astro).
+// Meet the Crew — five comic hero cards. Each hero shows as a still picture,
+// then plays its video once when scrolled to, one hero at a time, left to
+// right. Tap a card to replay it. See HeroAnimation.astro.
 import HeroAnimation from './HeroAnimation.astro';
 ---
 <section id="crew" class="halftone" style="position:relative;background:#FFCB05;padding:54px 20px 64px;border-top:5px solid #17140F;border-bottom:5px solid #17140F;overflow-x:clip;">
@@ -14,17 +14,18 @@ import HeroAnimation from './HeroAnimation.astro';
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:22px;align-items:end;">
 
       <div class="crew-card crew-card--bolt" data-hero-zone style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
-        <div class="bolt-stage" style="position:relative;height:340px;background:linear-gradient(180deg,#fde9e8,#fff);">
+        <div class="crew-stage" style="position:relative;height:340px;background:linear-gradient(180deg,#fde9e8,#fff);">
           <div class="halftone-red" style="position:absolute;inset:0;opacity:.6;"></div>
           <HeroAnimation
             name="bolt"
             start="scroll"
             still={{ src: '/img/bolt.png', width: 395, height: 900, alt: 'Bolt, the lightning-fast Newport Cafe server' }}
-            box="438px"
-            stillScale={0.6667}
-            dy={-0.118}
-            bubbleAt={3.6}
-            replayLabel="Replay Bolt's burger spin"
+            box="440px"
+            stillScale={0.624}
+            dx={-0.0271}
+            dy={-0.1385}
+            bubbleAt={2.7}
+            replayLabel="Replay Bolt's burger delivery"
           >
             <div class="speech">Seated, poured &amp; fed before you finish the menu.</div>
           </HeroAnimation>
@@ -35,12 +36,22 @@ import HeroAnimation from './HeroAnimation.astro';
         </div>
       </div>
 
-      <div class="crew-card crew-card--limelight" tabindex="0" style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
-        <div style="position:relative;height:340px;overflow:hidden;background:linear-gradient(180deg,#e7f5e4,#fff);">
+      <div class="crew-card crew-card--limelight" data-hero-zone style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
+        <div class="crew-stage" style="position:relative;height:340px;background:linear-gradient(180deg,#e7f5e4,#fff);">
           <div class="halftone" style="position:absolute;inset:0;opacity:.5;"></div>
-          <div class="fx fx-slash" style="top:150px;left:30px;width:230px;height:7px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 40%,#bfe9ff);border-radius:6px;box-shadow:0 0 12px 3px rgba(191,233,255,.9);z-index:6;"></div>
-          <div class="speech" style="position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:7;background:#fff;border:3px solid #17140F;border-radius:14px;padding:8px 12px;font-weight:700;font-size:12.5px;width:172px;text-align:center;box-shadow:3px 4px 0 rgba(23,20,15,.85);">I slice the 8-lb burger so you don't have to.</div>
-          <img class="crew-img" src="/img/limelight.png" width="900" height="694" alt="Limelight, the Newport Cafe master burger slicer" style="position:absolute;bottom:18px;left:50%;translate:-50% 0;height:158px;width:auto;z-index:4;" />
+          <HeroAnimation
+            name="limelight"
+            start="scroll"
+            still={{ src: '/img/limelight.png', width: 900, height: 694, alt: 'Limelight, the Newport Cafe master burger slicer' }}
+            box="295px"
+            stillScale={0.5352}
+            dx={-0.088}
+            dy={-0.1094}
+            bubbleAt={3.2}
+            replayLabel="Replay Limelight's burger slice"
+          >
+            <div class="speech">I slice the 8-lb burger so you don't have to.</div>
+          </HeroAnimation>
         </div>
         <div style="border-top:5px solid #17140F;background:#2C8526;padding:10px 12px;text-align:center;">
           <div class="hero-name" data-text="LIMELIGHT">LIMELIGHT</div>
@@ -48,16 +59,22 @@ import HeroAnimation from './HeroAnimation.astro';
         </div>
       </div>
 
-      <div class="crew-card crew-card--queen" tabindex="0" style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
-        <div style="position:relative;height:340px;overflow:hidden;background:linear-gradient(180deg,#efe9f7,#fff);">
+      <div class="crew-card crew-card--queen" data-hero-zone style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
+        <div class="crew-stage" style="position:relative;height:340px;background:linear-gradient(180deg,#efe9f7,#fff);">
           <div class="halftone" style="position:absolute;inset:0;opacity:.5;"></div>
-          <div class="fx fx-spark" style="top:40px;left:40px;font-size:26px;color:#7A3FA5;z-index:6;">✦</div>
-          <div class="fx fx-spark k2" style="top:80px;right:34px;font-size:20px;color:#FFCB05;z-index:6;">✦</div>
-          <div class="fx fx-spark k3" style="top:150px;left:30px;font-size:22px;color:#7A3FA5;z-index:6;">✦</div>
-          <div class="fx fx-spark k4" style="top:120px;right:46px;font-size:16px;color:#FFCB05;z-index:6;">✦</div>
-          <div class="fx fx-boot" style="bottom:30px;left:50%;width:120px;height:60px;border-radius:50%;background:radial-gradient(circle,#bdfff0,rgba(120,230,255,0) 70%);z-index:3;"></div>
-          <div class="speech" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:7;background:#fff;border:3px solid #17140F;border-radius:14px;padding:8px 12px;font-weight:700;font-size:12.5px;width:174px;text-align:center;box-shadow:3px 4px 0 rgba(23,20,15,.85);">I remember your usual — and your usual's usual.</div>
-          <img class="crew-img" src="/img/queen-m.png" width="492" height="900" alt="Queen M, who remembers every Newport Cafe order" style="position:absolute;bottom:4px;left:50%;translate:-50% 0;height:288px;width:auto;z-index:4;" />
+          <HeroAnimation
+            name="queen-m"
+            start="scroll"
+            still={{ src: '/img/queen-m.png', width: 492, height: 900, alt: 'Queen M, who remembers every Newport Cafe order' }}
+            box="435px"
+            stillScale={0.6626}
+            dx={-0.001}
+            dy={0}
+            bubbleAt={4.1}
+            replayLabel="Replay Queen M's floating plates"
+          >
+            <div class="speech">I remember your usual — and your usual's usual.</div>
+          </HeroAnimation>
         </div>
         <div style="border-top:5px solid #17140F;background:#7A3FA5;padding:10px 12px;text-align:center;">
           <div class="hero-name" data-text="QUEEN M">QUEEN M</div>
@@ -65,13 +82,22 @@ import HeroAnimation from './HeroAnimation.astro';
         </div>
       </div>
 
-      <div class="crew-card crew-card--baby" tabindex="0" style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
-        <div style="position:relative;height:340px;overflow:hidden;background:linear-gradient(180deg,#f3e6e6,#fff);">
+      <div class="crew-card crew-card--baby" data-hero-zone style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
+        <div class="crew-stage" style="position:relative;height:340px;background:linear-gradient(180deg,#f3e6e6,#fff);">
           <div class="halftone" style="position:absolute;inset:0;opacity:.5;"></div>
-          <div class="fx fx-nom ink-outline" style="top:30px;right:24px;z-index:6;"><div class="cp-boom" style="width:74px;height:74px;background:#DB3328;display:grid;place-items:center;"><span style="font-family:'Bangers',cursive;color:#fff;font-size:20px;text-shadow:1px 1px 0 #17140F;">NOM!</span></div></div>
-          <div class="fx fx-nom n2 ink-outline" style="bottom:90px;left:18px;z-index:6;"><div class="cp-boom" style="width:62px;height:62px;background:#FFCB05;display:grid;place-items:center;"><span style="font-family:'Bangers',cursive;color:#17140F;font-size:14px;">CHOMP</span></div></div>
-          <div class="speech" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:7;background:#fff;border:3px solid #17140F;border-radius:14px;padding:8px 12px;font-weight:700;font-size:12.5px;width:172px;text-align:center;box-shadow:3px 4px 0 rgba(23,20,15,.85);">Don't let the face fool you. I'll out-eat you.</div>
-          <img class="crew-img" src="/img/babyface.png" width="332" height="900" alt="Babyface, the Newport Cafe challenge eater" style="position:absolute;bottom:0;left:50%;translate:-50% 0;height:334px;width:auto;z-index:4;" />
+          <HeroAnimation
+            name="babyface"
+            start="scroll"
+            still={{ src: '/img/babyface.png', width: 332, height: 900, alt: 'Babyface, the Newport Cafe challenge eater' }}
+            box="534px"
+            stillScale={0.6256}
+            dx={0}
+            dy={-0.1599}
+            bubbleAt={4.1}
+            replayLabel="Replay Babyface's burger challenge"
+          >
+            <div class="speech">Don't let the face fool you. I'll out-eat you.</div>
+          </HeroAnimation>
         </div>
         <div style="border-top:5px solid #17140F;background:#8a1c1c;padding:10px 12px;text-align:center;">
           <div class="hero-name" data-text="BABYFACE">BABYFACE</div>
@@ -79,17 +105,22 @@ import HeroAnimation from './HeroAnimation.astro';
         </div>
       </div>
 
-      <div class="crew-card crew-card--founder" tabindex="0" style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
-        <div style="position:relative;height:340px;overflow:hidden;background:linear-gradient(180deg,#fdf0d8,#fff);">
+      <div class="crew-card crew-card--founder" data-hero-zone style="position:relative;background:#fff;border:5px solid #17140F;border-radius:5px;box-shadow:9px 10px 0 rgba(23,20,15,.85);">
+        <div class="crew-stage" style="position:relative;height:340px;background:linear-gradient(180deg,#fdf0d8,#fff);">
           <div class="halftone" style="position:absolute;inset:0;opacity:.5;"></div>
-          <div class="fx fx-ring" style="top:50%;left:50%;width:150px;height:150px;border-radius:50%;border:6px solid #FFCB05;z-index:3;"></div>
-          <div class="fx fx-ring r2" style="top:50%;left:50%;width:200px;height:200px;border-radius:50%;border:5px solid #DB3328;z-index:3;"></div>
-          {/* One beam per eye. They pulse from the same point as his picture (bottom center), so they stay on his eyes. */}
-          <div class="fx fx-laser" style="top:62px;right:calc(50% + 7px);transform-origin:calc(100% + 7px) 278px;width:120px;height:4px;background:linear-gradient(90deg,#DB3328,#FFF7C2);box-shadow:0 0 10px 2px rgba(226,58,46,.8);z-index:6;border-radius:3px;"></div>
-          <div class="fx fx-laser" style="top:62px;left:calc(50% + 5px);transform-origin:-5px 278px;width:120px;height:4px;background:linear-gradient(270deg,#DB3328,#FFF7C2);box-shadow:0 0 10px 2px rgba(226,58,46,.8);z-index:6;border-radius:3px;"></div>
-          <div class="fx fx-big ink-outline" style="bottom:84px;right:12px;z-index:6;"><div class="cp-boom" style="width:80px;height:80px;background:#2747A8;display:grid;place-items:center;"><span style="font-family:'Bangers',cursive;color:#fff;font-size:22px;text-shadow:1px 1px 0 #17140F;">BIG!</span></div></div>
-          <div class="speech" style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:7;background:#fff;border:3px solid #17140F;border-radius:14px;padding:8px 12px;font-weight:700;font-size:12.5px;width:174px;text-align:center;box-shadow:3px 4px 0 rgba(23,20,15,.85);">Est. 2008. Big portions are kind of my superpower.</div>
-          <img class="crew-img" src="/img/founder.png" width="509" height="900" alt="The Founder of the Newport Cafe" style="position:absolute;bottom:0;left:50%;translate:-50% 0;height:328px;width:auto;z-index:4;" />
+          <HeroAnimation
+            name="founder-laser"
+            start="scroll"
+            still={{ src: '/img/founder.png', width: 509, height: 900, alt: 'The Founder of the Newport Cafe' }}
+            box="445px"
+            stillScale={0.7362}
+            dx={0.0016}
+            dy={0.001}
+            bubbleAt={3.6}
+            replayLabel="Replay the Founder's laser eyes"
+          >
+            <div class="speech">Est. 2008. Big portions are kind of my superpower.</div>
+          </HeroAnimation>
         </div>
         <div style="border-top:5px solid #17140F;background:#2747A8;padding:10px 12px;text-align:center;">
           <div class="hero-name" data-text="THE FOUNDER">THE FOUNDER</div>

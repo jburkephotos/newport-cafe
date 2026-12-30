@@ -37,7 +37,7 @@ const { name, still, box, stillScale, dx = 0, dy = 0, bubbleAt, start, replayLab
   style={`--box:${box};--still:${stillScale};--ratio:${still.width / still.height};--dx:${dx};--dy:${dy};`}
 >
   <img class:list={['hero-anim__still', stillClass]} src={still.src} width={still.width} height={still.height} alt={still.alt} />
-  <video class="hero-anim__video" width="720" height="720" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+  <video class="hero-anim__video" width="960" height="960" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <slot />
   <button class="hero-anim__replay" type="button" aria-label={replayLabel} hidden></button>
 </div>

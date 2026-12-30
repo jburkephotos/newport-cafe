@@ -40,48 +40,18 @@ img { display: block; }
 
 /* ---------- Keyframes ---------- */
 @keyframes floatBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-@keyframes sparkleTwinkle { 0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(25deg)} }
-@keyframes slashSweep { 0%{opacity:0;transform:translate(-70%,55%) rotate(38deg) scaleX(.2)}12%{opacity:1}45%{opacity:1;transform:translate(55%,-45%) rotate(38deg) scaleX(1)}62%,100%{opacity:0;transform:translate(85%,-65%) rotate(38deg) scaleX(1)} }
-@keyframes glowPulse { 0%,100%{opacity:.45;transform:translateX(-50%) scale(.9)}50%{opacity:1;transform:translateX(-50%) scale(1.18)} }
-@keyframes ringPulse { 0%{opacity:.85;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)} }
 @keyframes laserFire { 0%{transform:scaleX(0)}55%{transform:scaleX(1.05)}100%{transform:scaleX(1)} }
 @keyframes beamFlow { 0%{background-position:0 0}100%{background-position:34px 0} }
-/* The crew stills are centered with `translate`, so these can use `transform` freely. */
-@keyframes chompBob { 0%,100%{transform:scale(1)}50%{transform:scale(1.07)} }
-@keyframes burstPop { 0%{opacity:0;transform:scale(.3) rotate(-12deg)}45%{opacity:1;transform:scale(1.14) rotate(-6deg)}72%{transform:scale(.95) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)} }
-@keyframes zapFlick { 0%,100%{opacity:.15}50%{opacity:1} }
 @keyframes muzzle { 0%,100%{opacity:.5;transform:translateY(-50%) scale(.7)}50%{opacity:1;transform:translateY(-50%) scale(1.3)} }
 
 /* ---------- Crew cards ---------- */
 .crew-img { animation: floatBob 3.6s ease-in-out infinite; transform-origin: center bottom; will-change: transform; }
 .calm .crew-img { animation-duration: 6.5s; }
-.crew-card { transition: transform .18s ease; }
-/* Keyboard users see a ring, not only the lift. Do not put outline:none back on the cards. */
-.crew-card:focus-visible { outline: 4px solid var(--accent); outline-offset: 5px; }
 /* Hero names: yellow letters with an ink outline. The outline is a copy drawn BEHIND the
    letters, so the letters keep their own color for contrast tools and for the eye. */
 .hero-name { position: relative; z-index: 0; font-family: 'Bangers', cursive; font-size: 30px; line-height: 1; letter-spacing: 1px; color: var(--yellow); }
 .hero-name::before { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0; z-index: -1; color: var(--ink); -webkit-text-stroke: 3px var(--ink); }
-.crew-card:hover, .crew-card:focus-within { transform: translateY(-7px) rotate(-1deg); }
-.fx { position: absolute; pointer-events: none; opacity: 0; }
 .speech { opacity: 0; transform: translateY(10px) scale(.85); transition: opacity .18s ease, transform .18s ease; }
-.crew-card:hover .speech, .crew-card:focus-within .speech { opacity: 1; transform: translateY(0) scale(1); }
-.crew-card--limelight:hover .fx-slash, .crew-card--limelight:focus-within .fx-slash { opacity: 1; animation: slashSweep 1.15s ease-out infinite; }
-.crew-card--limelight:hover .crew-img, .crew-card--limelight:focus-within .crew-img { animation: chompBob .5s ease-in-out infinite; }
-.crew-card--queen:hover .crew-img, .crew-card--queen:focus-within .crew-img { animation: floatBob 1.4s ease-in-out infinite; }
-.crew-card--queen:hover .fx-spark, .crew-card--queen:focus-within .fx-spark { opacity: 1; animation: sparkleTwinkle .9s ease-in-out infinite; }
-.crew-card--queen:hover .fx-spark.k2 { animation-delay: .25s; }
-.crew-card--queen:hover .fx-spark.k3 { animation-delay: .5s; }
-.crew-card--queen:hover .fx-spark.k4 { animation-delay: .7s; }
-.crew-card--queen:hover .fx-boot, .crew-card--queen:focus-within .fx-boot { opacity: 1; animation: glowPulse .9s ease-in-out infinite; }
-.crew-card--baby:hover .crew-img, .crew-card--baby:focus-within .crew-img { animation: chompBob .4s ease-in-out infinite; }
-.crew-card--baby:hover .fx-nom, .crew-card--baby:focus-within .fx-nom { opacity: 1; animation: burstPop .55s ease-out infinite; }
-.crew-card--baby:hover .fx-nom.n2 { animation-delay: .28s; }
-.crew-card--founder:hover .crew-img, .crew-card--founder:focus-within .crew-img { animation: chompBob .55s ease-in-out infinite; }
-.crew-card--founder:hover .fx-ring, .crew-card--founder:focus-within .fx-ring { opacity: 1; animation: ringPulse 1.1s ease-out infinite; }
-.crew-card--founder:hover .fx-ring.r2 { animation-delay: .45s; }
-.crew-card--founder:hover .fx-laser, .crew-card--founder:focus-within .fx-laser { opacity: 1; animation: zapFlick .24s steps(2) infinite, chompBob .55s ease-in-out infinite; }
-.crew-card--founder:hover .fx-big, .crew-card--founder:focus-within .fx-big { opacity: 1; animation: burstPop .55s ease-out infinite; }
 
 /* ---------- Animated heroes (HeroAnimation.astro) ---------- */
 .hero-anim .speech { position: absolute; z-index: 7; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 8px 12px; font-weight: 700; font-size: 12.5px; text-align: center; box-shadow: 3px 4px 0 rgba(23,20,15,.85); }
@@ -93,14 +63,22 @@ img { display: block; }
 .hero-anim--founder.is-done .hero-anim__video { animation: floatBob 3.6s ease-in-out infinite; }
 .hero-anim--founder .speech { left: calc(50% + 122px); top: 32%; width: 146px; font-size: 16px; line-height: 1.25; }
 
-/* Bolt, in her crew card. The burger breaks out of the card, so the card must not clip it. */
-.crew-card--bolt { z-index: 2; cursor: pointer; }
-.crew-card--bolt:hover, .crew-card--bolt:focus-within { transform: none; }
-.bolt-stage { container-type: inline-size; }
-.hero-anim.hero-anim--bolt { position: absolute; bottom: 0; left: 50%; margin-left: calc(var(--still-h) * var(--ratio) / -2); z-index: 4; }
-/* On narrow cards she steps right as she spins, so the burger clears the edge of the screen. */
-.hero-anim--bolt.is-live { translate: max(0px, 128px - 50cqw) 0; transition: translate .5s ease 1.9s; }
-.hero-anim--bolt .speech { left: calc(50% + 28px); top: -78px; width: 112px; }
+/* The crew cards. Burgers, plates and lasers break out of the cards, so the cards must not clip them. */
+.crew-card { cursor: pointer; }
+.crew-card:has(.is-live) { z-index: 1; }
+.crew-card:has(.is-live:not(.is-done)) { z-index: 3; }
+.crew-stage { container-type: inline-size; }
+.crew-stage .hero-anim { --shift: 0px; position: absolute; bottom: 0; left: 50%; margin-left: calc(var(--still-h) * var(--ratio) / -2); z-index: 4; }
+.crew-stage .hero-anim .speech { bottom: 10px; left: calc(50% - var(--shift)); margin-left: -87px; width: 174px; }
+.crew-stage .hero-anim--queen-m { bottom: 4px; }
+.crew-stage .hero-anim--limelight { bottom: 18px; }
+.crew-stage .hero-anim--limelight .speech { bottom: auto; top: -150px; }
+.hero-anim--founder-laser.is-done .hero-anim__video, .hero-anim--queen-m.is-done .hero-anim__video { animation: floatBob 3.6s ease-in-out infinite; }
+/* On narrow cards Limelight scoots over to make room for the burger. */
+.hero-anim--limelight.is-live { --shift: clamp(0px, 122px - 50cqw, 14px); translate: var(--shift) 0; transition: translate .3s ease; }
+/* On narrow cards Bolt lands a little to the right, so the burger clears the edge of the
+   screen. The move happens while she is out of sight, up in the air. */
+.hero-anim--bolt.is-live { --shift: max(0px, 153px - 50cqw); translate: var(--shift) 0; transition: translate 0s 1.4s; }
 
 /* ---------- Laser-eye dividers ---------- */
 .laser-divider .beam { transform: scaleX(0); }

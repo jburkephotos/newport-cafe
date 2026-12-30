@@ -10,14 +10,17 @@ const FORMAT = isApple
   : { ext: 'webm', type: 'video/webm', codec: 'vp9' };
 
 let current = null; // the one hero allowed to move
-let queued = null;  // a hero waiting for the current one to finish
+const heroes = []; // every hero on the page, top to bottom
+const waiting = new Set(); // heroes that came on screen while another was moving
 
 function release(hero) {
   if (current !== hero) return;
   current = null;
-  const next = queued;
-  queued = null;
-  next?.autoplay();
+  // Next turn goes to the first hero on the page that is still on screen.
+  const next = heroes.find((h) => waiting.has(h) && h.isReady());
+  if (!next) return;
+  waiting.delete(next);
+  next.play();
 }
 
 function createHero(root) {
@@ -71,8 +74,10 @@ function createHero(root) {
 
   async function play() {
     if (current === hero) return;
-    current?.finish();
+    const before = current;
     current = hero;
+    waiting.delete(hero);
+    before?.finish();
     autoDone = true;
     const mine = ++run;
     if (intro) { try { sessionStorage.setItem(`nc-hero-${name}`, '1'); } catch (e) {} }
@@ -109,15 +114,25 @@ function createHero(root) {
       catch (e) { if (current !== hero) { abort?.abort(); settle(); } return; }
     } else {
       try { await load(); } catch (e) { autoDone = true; settle(); return; }
+      // Let the heroes before this one on screen go first, once their videos are in.
+      const before = heroes.slice(0, heroes.indexOf(hero)).filter((h) => h.isReady());
+      await Promise.allSettled(before.map((h) => h.load()));
       if (autoDone || !inView) return;
+      const first = heroes.find((h) => h.isReady() && h.isLoaded());
+      if (!current && first && first !== hero) { waiting.add(hero); first.play(); return; }
     }
     if (current === hero) return;
-    if (current) { autoDone = false; queued = hero; return; }
+    if (current?.isOnScreen()) { autoDone = false; waiting.add(hero); return; }
     play();
   }
 
   let seenAt = 0;
-  const hero = { finish, autoplay };
+  const isOnScreen = () => {
+    const r = still.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  };
+  const hero = { play, load, finish, isOnScreen, isReady: () => !autoDone && inView, isLoaded: () => !!video.src };
+  heroes.push(hero);
 
   video.addEventListener('ended', () => {
     run++;
@@ -128,7 +143,10 @@ function createHero(root) {
   video.addEventListener('error', () => { if (video.src) settle(); });
 
   button.hidden = false;
-  (root.closest('[data-hero-zone]') || button).addEventListener('click', play);
+  const zone = root.closest('[data-hero-zone]');
+  (zone || button).addEventListener('click', play);
+  // A mouse hover plays a crew card too, unless another hero is mid-move.
+  zone?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !current) play(); });
 
   if (!autoDone) {
     const share = intro ? 0.5 : 0.6;
