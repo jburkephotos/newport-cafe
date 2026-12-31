@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroAnimation from '../components/HeroAnimation.astro';
 import MenuSchema from '../components/MenuSchema.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import FaqSection from '../components/FaqSection.astro';
@@ -28,8 +29,18 @@ const ruleS = 'height:3px;background:#17140F;margin:8px 0 6px;';
           <a class="chip" href="#beverages" style="font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.5px;font-size:13px;text-decoration:none;background:#fff;color:#17140F;border:3px solid #17140F;padding:8px 14px;border-radius:3px;">Beverages</a>
         </div>
       </div>
-      <div style="flex:0 0 auto;align-self:flex-end;position:relative;height:210px;width:150px;">
-        <img class="bob" src="/img/limelight.png" width="900" height="694" alt="Limelight, the Newport Cafe burger slicer" style="position:absolute;bottom:-30px;right:0;height:200px;width:auto;filter:drop-shadow(4px 5px 0 rgba(23,20,15,.25));" />
+      <div class="menu-hero" style="flex:0 0 auto;align-self:flex-end;position:relative;height:210px;width:150px;">
+        <HeroAnimation
+          name="limelight"
+          start="scroll"
+          still={{ src: '/img/limelight.png', width: 900, height: 694, alt: 'Limelight, the Newport Cafe burger slicer' }}
+          box="374px"
+          stillScale={0.5352}
+          dx={-0.088}
+          dy={-0.1094}
+          bubbleAt={3.2}
+          replayLabel="Replay Limelight's burger slice"
+        />
       </div>
     </div>
   </section>

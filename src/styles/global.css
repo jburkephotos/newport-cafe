@@ -89,6 +89,11 @@ img { display: block; }
 .laser-divider.fired .muzzle { animation: muzzle .4s ease-in-out infinite; }
 
 /* ---------- Nav / buttons / video / menu ---------- */
+/* One hero each on the Menu and Monster Burger pages. */
+.menu-hero .hero-anim { position: absolute; right: 0; bottom: -30px; }
+.monster-hero { position: absolute; right: -4px; bottom: -18px; z-index: 3; }
+.menu-hero .hero-anim__still, .menu-hero .hero-anim__video { filter: drop-shadow(4px 5px 0 rgba(23,20,15,.25)); }
+.monster-hero .hero-anim__still, .monster-hero .hero-anim__video { filter: drop-shadow(4px 5px 0 rgba(0,0,0,.5)); }
 .bob { animation: floatBob 3.8s ease-in-out infinite; }
 .nav-link { transition: color .15s ease; }
 .nav-link:hover { color: var(--red); }
@@ -143,6 +148,8 @@ img { display: block; }
 }
 @media (max-width: 600px) {
   /* Smaller, so his cape fits the screen, and lower, so the badges clear his face. */
+  .menu-hero { flex: 1 1 100% !important; }
+  .menu-hero .hero-anim { right: auto; left: 50%; translate: -50% 0; }
   .hero-anim--founder { --founder-box: 130vw; margin-top: 100px; }
   .hero-anim--founder .speech { left: calc(50% + 52px); top: 46%; width: 112px; font-size: 14px; }
 }
