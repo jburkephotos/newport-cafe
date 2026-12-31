@@ -114,12 +114,15 @@ function createHero(root) {
       catch (e) { if (current !== hero) { abort?.abort(); settle(); } return; }
     } else {
       try { await load(); } catch (e) { autoDone = true; settle(); return; }
+      // The browser reports heroes that arrive together in any order. Wait a
+      // moment so they are all counted before choosing who goes first.
+      await new Promise((r) => setTimeout(r, 50));
       // Let the heroes before this one on screen go first, once their videos are in.
       const before = heroes.slice(0, heroes.indexOf(hero)).filter((h) => h.isReady());
       await Promise.allSettled(before.map((h) => h.load()));
       if (autoDone || !inView) return;
       const first = heroes.find((h) => h.isReady() && h.isLoaded());
-      if (!current && first && first !== hero) { waiting.add(hero); first.play(); return; }
+      if (current !== hero && !current?.isOnScreen() && first && first !== hero) { waiting.add(hero); first.play(); return; }
     }
     if (current === hero) return;
     if (current?.isOnScreen()) { autoDone = false; waiting.add(hero); return; }
