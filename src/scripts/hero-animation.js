@@ -1,6 +1,6 @@
 // Plays the crew hero animations. See src/components/HeroAnimation.astro.
 
-const INTRO_WAIT = 1500; // ms: give up on the intro if the video isn't here by then
+const INTRO_WAIT = 4000; // ms: give up on the intro if the video isn't here by then
 
 // Safari can't show transparency in WebM, and Chrome can't show it in HEVC (it
 // draws a black box). So choose the file by browser, not by "can you play it".
@@ -36,7 +36,7 @@ function createHero(root) {
   let abort = null;
   let run = 0; // goes up each time playback starts or is cut short
   let inView = false;
-  let autoDone = !css.contains('is-hushed'); // the intro already ran this visit
+  let autoDone = !css.contains('is-hushed'); // no is-hushed class means no autoplay
 
   // Fetch the whole file first. The host doesn't answer Safari's partial
   // requests, and a complete file can't stall in mid-air.
@@ -80,7 +80,6 @@ function createHero(root) {
     before?.finish();
     autoDone = true;
     const mine = ++run;
-    if (intro) { try { sessionStorage.setItem(`nc-hero-${name}`, '1'); } catch (e) {} }
     css.add('is-hushed');
     css.remove('is-done');
     try {

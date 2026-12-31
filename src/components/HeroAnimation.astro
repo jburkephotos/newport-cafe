@@ -21,7 +21,7 @@ interface Props {
   dy?: number;
   /** Seconds into the video when the speech bubble pops up. */
   bubbleAt: number;
-  /** 'intro' flies in once per visit. 'scroll' waits as the still, then plays. */
+  /** 'intro' flies in each time the page opens. 'scroll' waits as the still, then plays. */
   start: 'intro' | 'scroll';
   replayLabel: string;
   /** Extra class for the still, e.g. "crew-img" for the idle float. */
@@ -36,7 +36,7 @@ const { name, still, box, stillScale, dx = 0, dy = 0, bubbleAt, start, replayLab
   data-bubble-at={bubbleAt}
   style={`--box:${box};--still:${stillScale};--ratio:${still.width / still.height};--dx:${dx};--dy:${dy};`}
 >
-  <img class:list={['hero-anim__still', stillClass]} src={still.src} width={still.width} height={still.height} alt={still.alt} />
+  <img class:list={['hero-anim__still', stillClass]} src={still.src} width={still.width} height={still.height} alt={still.alt} loading={start === 'scroll' ? 'lazy' : undefined} fetchpriority={start === 'scroll' ? 'low' : undefined} />
   <video class="hero-anim__video" width="960" height="960" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
   <slot />
   <button class="hero-anim__replay" type="button" aria-label={replayLabel} hidden></button>
@@ -45,9 +45,7 @@ const { name, still, box, stillScale, dx = 0, dy = 0, bubbleAt, start, replayLab
   // Runs before the first paint, so an intro never flashes the still picture.
   (function (el) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var intro = el.dataset.start === 'intro', seen = false;
-    try { seen = !!sessionStorage.getItem('nc-hero-' + el.dataset.heroAnim); } catch (e) {}
-    if (intro && seen) return;
+    var intro = el.dataset.start === 'intro';
     el.dataset.armedAt = performance.now();
     el.classList.add('is-hushed');
     if (intro) {
